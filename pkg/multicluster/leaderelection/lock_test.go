@@ -466,21 +466,21 @@ func TestFollowerCatchesUpAfterCompaction(t *testing.T) {
 // guard, Step returns nil to simulate a successful step.
 type stubNode struct{}
 
-func (s *stubNode) Tick()                                                             {}
-func (s *stubNode) Campaign(context.Context) error                                    { return nil }
-func (s *stubNode) Propose(context.Context, []byte) error                             { return nil }
-func (s *stubNode) ProposeConfChange(context.Context, raftpb.ConfChangeI) error       { return nil }
-func (s *stubNode) Step(context.Context, raftpb.Message) error                        { return nil }
-func (s *stubNode) Ready() <-chan raft.Ready                                          { return nil }
-func (s *stubNode) Advance()                                                          {}
-func (s *stubNode) ApplyConfChange(raftpb.ConfChangeI) *raftpb.ConfState              { return nil }
-func (s *stubNode) TransferLeadership(context.Context, uint64, uint64)                {}
-func (s *stubNode) ForgetLeader(context.Context) error                                { return nil }
-func (s *stubNode) ReadIndex(context.Context, []byte) error                           { return nil }
-func (s *stubNode) Status() raft.Status                                               { return raft.Status{} }
-func (s *stubNode) ReportUnreachable(uint64)                                          {}
-func (s *stubNode) ReportSnapshot(uint64, raft.SnapshotStatus)                        {}
-func (s *stubNode) Stop()                                                             {}
+func (s *stubNode) Tick()                                                       {}
+func (s *stubNode) Campaign(context.Context) error                              { return nil }
+func (s *stubNode) Propose(context.Context, []byte) error                       { return nil }
+func (s *stubNode) ProposeConfChange(context.Context, raftpb.ConfChangeI) error { return nil }
+func (s *stubNode) Step(context.Context, raftpb.Message) error                  { return nil }
+func (s *stubNode) Ready() <-chan raft.Ready                                    { return nil }
+func (s *stubNode) Advance()                                                    {}
+func (s *stubNode) ApplyConfChange(raftpb.ConfChangeI) *raftpb.ConfState        { return nil }
+func (s *stubNode) TransferLeadership(context.Context, uint64, uint64)          {}
+func (s *stubNode) ForgetLeader(context.Context) error                          { return nil }
+func (s *stubNode) ReadIndex(context.Context, []byte) error                     { return nil }
+func (s *stubNode) Status() raft.Status                                         { return raft.Status{} }
+func (s *stubNode) ReportUnreachable(uint64)                                    {}
+func (s *stubNode) ReportSnapshot(uint64, raft.SnapshotStatus)                  {}
+func (s *stubNode) Stop()                                                       {}
 
 func TestLocker(t *testing.T) {
 	for name, tt := range map[string]struct {
